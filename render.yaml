@@ -1,0 +1,11 @@
+# Render Blueprint — miniHealthCare NGO Chat Assistant
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: miniHealthCare
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20.11.0"

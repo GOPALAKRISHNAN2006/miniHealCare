@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miniHealthCare NGO — Chat Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Header ─── -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">💚 miniHealthCare</span>
+      <span class="tagline">NGO Chat Assistant</span>
+    </div>
+  </header>
+
+  <!-- ─── Chat Container ─── -->
+  <main class="chat-wrapper">
+    <div class="chat-box" id="chatBox">
+      <!-- Welcome bubble injected by JS -->
+    </div>
+
+    <!-- Quick-action chips -->
+    <div class="chips" id="chips">
+      <button class="chip" data-msg="I want to volunteer">🙋 Volunteer</button>
+      <button class="chip" data-msg="I need medical help">🩺 Medical Help</button>
+      <button class="chip" data-msg="How can I contact you?">📞 Contact</button>
+      <button class="chip" data-msg="This is an emergency">🚨 Emergency</button>
+    </div>
+
+    <!-- Input area -->
+    <form class="input-bar" id="chatForm" autocomplete="off">
+      <input
+        type="text"
+        id="userInput"
+        class="msg-input"
+        placeholder="Type your message…"
+        aria-label="Type your message"
+        required
+      />
+      <button type="submit" class="send-btn" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <small>This assistant does <strong>not</strong> provide medical advice. In an emergency, call your local emergency number.</small>
+  </footer>
+
+  <script src="chat.js"></script>
+</body>
+</html>
