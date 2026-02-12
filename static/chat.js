@@ -1,32 +1,83 @@
-/* ───────────────────────────────────────────
+/* ═══════════════════════════════════════════
    miniHealthCare — Chat Client Logic
-   ─────────────────────────────────────────── */
+   ═══════════════════════════════════════════ */
 
 const chatBox   = document.getElementById("chatBox");
 const chatForm  = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chips     = document.getElementById("chips");
+const sidebar   = document.querySelector(".sidebar");
+const overlay   = document.getElementById("overlay");
+const menuBtn   = document.getElementById("menuBtn");
 
 // ─── Helpers ───
+
 function scrollToBottom() {
-  chatBox.scrollTop = chatBox.scrollHeight;
+  requestAnimationFrame(() => {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
 }
 
-function addBubble(text, sender = "bot", extraClass = "") {
-  const div = document.createElement("div");
-  div.classList.add("bubble", sender);
-  if (extraClass) div.classList.add(extraClass);
-  div.textContent = text;
-  chatBox.appendChild(div);
+function timeNow() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+/**
+ * Create a message row with avatar + bubble + timestamp.
+ * sender: "user" | "bot"
+ * extraClass: optional, e.g. "emergency"
+ */
+function addMessage(text, sender = "bot", extraClass = "") {
+  const row = document.createElement("div");
+  row.classList.add("msg-row", sender);
+
+  // Avatar
+  const avatar = document.createElement("div");
+  avatar.classList.add("avatar", sender === "bot" ? "bot-avatar" : "user-avatar");
+  avatar.textContent = sender === "bot" ? "💚" : "👤";
+
+  // Bubble
+  const bubble = document.createElement("div");
+  bubble.classList.add("bubble", sender);
+  if (extraClass) bubble.classList.add(extraClass);
+
+  // Text node
+  const textNode = document.createElement("span");
+  textNode.textContent = text;
+
+  // Timestamp
+  const ts = document.createElement("span");
+  ts.classList.add("timestamp");
+  ts.textContent = timeNow();
+
+  bubble.appendChild(textNode);
+  bubble.appendChild(ts);
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+
+  chatBox.appendChild(row);
   scrollToBottom();
 }
 
+// ─── Typing indicator ───
+
 function showTyping() {
-  const el = document.createElement("div");
-  el.classList.add("typing-indicator");
-  el.id = "typing";
-  el.innerHTML = "<span></span><span></span><span></span>";
-  chatBox.appendChild(el);
+  const row = document.createElement("div");
+  row.classList.add("typing-row");
+  row.id = "typing";
+
+  const avatar = document.createElement("div");
+  avatar.classList.add("avatar", "bot-avatar");
+  avatar.textContent = "💚";
+
+  const bubble = document.createElement("div");
+  bubble.classList.add("typing-bubble");
+  bubble.innerHTML = "<span></span><span></span><span></span>";
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  chatBox.appendChild(row);
   scrollToBottom();
 }
 
@@ -35,11 +86,15 @@ function hideTyping() {
   if (el) el.remove();
 }
 
-// ─── Send message to backend ───
+// ─── Send message ───
+
 async function sendMessage(message) {
   if (!message.trim()) return;
 
-  addBubble(message, "user");
+  // Close sidebar on mobile after picking a topic
+  closeSidebar();
+
+  addMessage(message, "user");
   showTyping();
 
   try {
@@ -53,15 +108,16 @@ async function sendMessage(message) {
     hideTyping();
 
     const extra = data.category === "emergency" ? "emergency" : "";
-    addBubble(data.reply, "bot", extra);
+    addMessage(data.reply, "bot", extra);
   } catch (err) {
     hideTyping();
-    addBubble("Sorry, something went wrong. Please try again later.", "bot");
+    addMessage("Sorry, something went wrong. Please try again later.", "bot");
     console.error("Chat error:", err);
   }
 }
 
 // ─── Form submit ───
+
 chatForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const msg = userInput.value.trim();
@@ -70,7 +126,8 @@ chatForm.addEventListener("submit", (e) => {
   sendMessage(msg);
 });
 
-// ─── Chip clicks ───
+// ─── Chip clicks (mobile) ───
+
 chips.addEventListener("click", (e) => {
   const chip = e.target.closest(".chip");
   if (!chip) return;
@@ -78,16 +135,42 @@ chips.addEventListener("click", (e) => {
   if (msg) sendMessage(msg);
 });
 
-// ─── Welcome message on load ───
+// ─── Sidebar nav clicks (desktop) ───
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const msg = btn.dataset.msg;
+    if (msg) sendMessage(msg);
+  });
+});
+
+// ─── Mobile sidebar toggle ───
+
+function openSidebar() {
+  sidebar.classList.add("open");
+  overlay.classList.add("active");
+}
+
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("active");
+}
+
+if (menuBtn) menuBtn.addEventListener("click", openSidebar);
+if (overlay) overlay.addEventListener("click", closeSidebar);
+
+// ─── Welcome message ───
+
 window.addEventListener("DOMContentLoaded", () => {
-  addBubble(
+  addMessage(
     "Hello! Welcome to the miniHealthCare NGO assistant. 😊\n\n" +
     "I can help you with:\n" +
     "• Volunteering — learn how to sign up and get involved.\n" +
     "• Patient support — find the right resources for care.\n" +
     "• Contact info — reach our team.\n" +
     "• Emergency guidance — get directed to the right help fast.\n\n" +
-    "How can I help you today?",
+    "Pick a topic from the sidebar, or type your question below!",
     "bot"
   );
+  userInput.focus();
 });

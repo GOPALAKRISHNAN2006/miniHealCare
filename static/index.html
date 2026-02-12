@@ -4,24 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>miniHealthCare NGO — Chat Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- ─── Header ─── -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <span class="logo">💚 miniHealthCare</span>
-      <span class="tagline">NGO Chat Assistant</span>
-    </div>
-  </header>
 
-  <!-- ─── Chat Container ─── -->
-  <main class="chat-wrapper">
+  <!-- ─── Sidebar / Brand panel (desktop) ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-name">miniHealthCare</h1>
+          <p class="brand-sub">NGO Chat Assistant</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Quick Topics</div>
+        <button class="nav-item" data-msg="I want to volunteer">
+          <span class="nav-icon">🙋</span> Volunteering
+        </button>
+        <button class="nav-item" data-msg="I need medical help">
+          <span class="nav-icon">🩺</span> Medical Support
+        </button>
+        <button class="nav-item" data-msg="How can I contact you?">
+          <span class="nav-icon">📞</span> Contact Us
+        </button>
+        <button class="nav-item" data-msg="This is an emergency">
+          <span class="nav-icon emergency-icon">🚨</span> Emergency
+        </button>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <p class="sidebar-disclaimer">In an emergency, call your local emergency number.</p>
+    </div>
+  </aside>
+
+  <!-- ─── Main Chat Area ─── -->
+  <main class="chat-main">
+
+    <!-- Mobile header -->
+    <header class="mobile-header">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="mobile-brand">
+        <div class="brand-icon small">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <span>miniHealthCare</span>
+      </div>
+      <div class="status-dot online"></div>
+    </header>
+
+    <!-- Chat messages -->
     <div class="chat-box" id="chatBox">
-      <!-- Welcome bubble injected by JS -->
+      <!-- messages injected by JS -->
     </div>
 
-    <!-- Quick-action chips -->
+    <!-- Mobile quick chips -->
     <div class="chips" id="chips">
       <button class="chip" data-msg="I want to volunteer">🙋 Volunteer</button>
       <button class="chip" data-msg="I need medical help">🩺 Medical Help</button>
@@ -39,10 +84,8 @@
         aria-label="Type your message"
         required
       />
-      <button type="submit" class="send-btn" aria-label="Send">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"/>
           <polygon points="22 2 15 22 11 13 2 9 22 2"/>
         </svg>
@@ -50,9 +93,8 @@
     </form>
   </main>
 
-  <footer class="footer">
-    <small>This assistant does <strong>not</strong> provide medical advice. In an emergency, call your local emergency number.</small>
-  </footer>
+  <!-- Mobile sidebar overlay -->
+  <div class="overlay" id="overlay"></div>
 
   <script src="chat.js"></script>
 </body>
