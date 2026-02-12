@@ -1,10 +1,22 @@
 # 💚 miniHealthCare — NGO Chat Assistant
 
-A lightweight chat assistant built for a healthcare NGO that triages user inquiries, directs emergencies to proper services, and connects volunteers and patients with the right resources — **without ever providing medical advice**.
+A modern, real-time chat assistant built for a healthcare NGO. It triages user inquiries, directs emergencies to proper services, and connects volunteers and patients with the right resources — **without ever providing medical advice**.
 
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
 ![Deploy](https://img.shields.io/badge/Deploy-Render-46E3B7?logo=render&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
+
+---
+
+## Highlights
+
+- **Sidebar + Chat layout** — desktop sidebar with quick-topic navigation; responsive hamburger menu on mobile
+- **Smart triage** — keyword-based classification prioritizes emergencies above all else
+- **Avatars & timestamps** — each message has a sender avatar and hover-visible timestamp
+- **Emergency alerts** — red-glow styling with immediate escalation guidance
+- **Zero dependencies beyond Express** — no database, no API keys, instant setup
+- **Render-ready** — includes `render.yaml` blueprint for one-click deploy
 
 ---
 
@@ -27,9 +39,12 @@ A lightweight chat assistant built for a healthcare NGO that triages user inquir
 
 ## Tech Stack
 
-- **Backend:** Node.js + Express
-- **Frontend:** Vanilla HTML / CSS / JavaScript
-- **Deployment:** Render (Web Service)
+| Layer | Technology |
+|-------|-----------|
+| **Backend** | Node.js + Express |
+| **Frontend** | Vanilla HTML / CSS / JavaScript |
+| **Font** | [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts) |
+| **Deployment** | Render (Web Service) |
 
 ---
 
@@ -37,14 +52,15 @@ A lightweight chat assistant built for a healthcare NGO that triages user inquir
 
 ```
 miniHealthCare/
-├── server.js           ← Express server (classification + /chat API)
+├── server.js           ← Express server (keyword classification + /chat API)
 ├── package.json        ← Dependencies & scripts
 ├── render.yaml         ← Render Blueprint for one-click deploy
+├── .gitignore
 ├── README.md
 └── static/
-    ├── index.html      ← Chat UI
-    ├── style.css       ← Responsive styling
-    └── chat.js         ← Frontend chat logic
+    ├── index.html      ← Sidebar + Chat UI layout
+    ├── style.css       ← Modern responsive styling (gradient sidebar, glassmorphism)
+    └── chat.js         ← Client logic (avatars, timestamps, mobile sidebar toggle)
 ```
 
 ---
@@ -53,7 +69,7 @@ miniHealthCare/
 
 ```bash
 # Clone the repo
-git clone https://github.com/<your-username>/miniHealthCare.git
+git clone https://github.com/GOPALAKRISHNAN2006/miniHealCare.git
 cd miniHealthCare
 
 # Install dependencies
@@ -100,6 +116,31 @@ Send a user message and receive a categorized response.
   "reply": "Thank you for your interest in volunteering with us! 💚 ..."
 }
 ```
+
+---
+
+## How It Works
+
+```
+User message
+    │
+    ▼
+┌──────────────────────┐
+│  Keyword Classifier   │
+│  (server.js)          │
+└──────┬───────────────┘
+       │
+       ▼
+  ┌─────────┐   ┌───────────┐   ┌──────────┐   ┌─────────┐   ┌──────────┐
+  │Emergency│   │  Medical   │   │Volunteer │   │ Contact  │   │ Greeting │
+  └────┬────┘   └─────┬─────┘   └────┬─────┘   └────┬────┘   └────┬─────┘
+       │              │              │              │              │
+       ▼              ▼              ▼              ▼              ▼
+  ⚠ Call 911    See a doctor   Registration   NGO details    Welcome menu
+                               steps
+```
+
+**Priority order:** Emergency > Medical > Volunteer > Contact > Greeting > Fallback
 
 ---
 
